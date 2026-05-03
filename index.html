@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MRS - Emotion Based Movie Recommendation System. Discover movies that match your mood with our Netflix-style interface.">
+  <title>MRS | Emotion Based Movie Recommendations</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="loading-screen">
+    <div class="loader-logo">MRS</div>
+  </div>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="login-page" style="display:none;">
+    <div class="login-header">
+      <div class="brand-logo">MRS</div>
+    </div>
+    <div class="login-container">
+      <h1 id="login-title">Sign In</h1>
+      <form id="login-form" autocomplete="off">
+        <div class="form-group" id="name-field" style="display:none;">
+          <input type="text" id="user-name-input" placeholder="Your Name" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <input type="text" id="user-id" placeholder="User ID" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <input type="password" id="user-password" placeholder="Password" autocomplete="off">
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      </form>
+      <div class="login-toggle" id="toggle-auth">
+        New to MRS? <a href="#">Sign Up now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP HEADER ==================== -->
+  <header class="app-header" style="display:none;">
+    <div class="header-left">
+      <div class="brand-logo" onclick="App.showPage('mood')" style="cursor:pointer;font-size:2rem;">MRS</div>
+    </div>
+    <div class="header-right">
+      <span id="user-name" style="color:var(--text-secondary);font-size:0.9rem;"></span>
+      <div class="user-menu">
+        <div class="user-avatar" id="user-initial">U</div>
+        <div class="user-dropdown">
+          <a href="#" id="logout-btn">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOOD SELECTION PAGE ==================== -->
+  <div id="mood-page" style="display:none;">
+    <div class="mood-hero">
+      <h1>How Are You Feeling?</h1>
+      <p>Select your current mood and we'll find the perfect movie for you</p>
+    </div>
+    <div class="mood-grid" id="mood-grid"></div>
+  </div>
+
+  <!-- ==================== QUESTION PAGE ==================== -->
+  <div id="question-page" style="display:none;">
+    <div class="question-container" id="question-container"></div>
+  </div>
+
+  <!-- ==================== RESULTS PAGE ==================== -->
+  <div id="results-page" style="display:none;">
+    <div class="results-header">
+      <h2 id="results-mood-label"></h2>
+      <button class="btn-back" id="back-to-moods" aria-label="Go back to mood selection">
+        ← Change Mood
+      </button>
+    </div>
+    <div class="movie-grid" id="movie-grid"></div>
+  </div>
+
+  <!-- ==================== MOVIE DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <img class="modal-poster" id="modal-poster" src="" alt="Movie Poster">
+      <div class="modal-poster-gradient"></div>
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta">
+          <span class="modal-rating" id="modal-rating"></span>
+          <span class="modal-year" id="modal-year"></span>
+          <span class="modal-genres" id="modal-genres"></span>
+        </div>
+        <p class="modal-synopsis" id="modal-synopsis"></p>
+        <a class="btn-netflix" id="modal-netflix-link" href="#" target="_blank" rel="noopener noreferrer">
+          ▶ Watch on Netflix
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="movies.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

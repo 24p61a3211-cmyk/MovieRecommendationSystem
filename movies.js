@@ -1,0 +1,98 @@
+const MOVIES = [
+  // HAPPY
+  {id:1,title:"Forrest Gump",year:1994,genre:["Drama","Comedy"],rating:8.8,synopsis:"The story of a simple man who unwittingly influences major historical events.",poster:"https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",netflix:"https://www.netflix.com/search?q=Forrest+Gump",moods:["happy","relaxed"]},
+  {id:2,title:"Soul",year:2020,genre:["Animation","Comedy"],rating:8.1,synopsis:"A musician who has lost his passion for music is transported out of his body.",poster:"https://image.tmdb.org/t/p/w500/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg",netflix:"https://www.netflix.com/search?q=Soul+2020",moods:["happy","relaxed"]},
+  {id:3,title:"The Intouchables",year:2011,genre:["Comedy","Drama"],rating:8.5,synopsis:"An unlikely friendship between a wealthy quadriplegic and his caretaker.",poster:"https://image.tmdb.org/t/p/w500/2T5P2o94aJb9n7S1V20Jd0Xv8aK.jpg",netflix:"https://www.netflix.com/search?q=The+Intouchables",moods:["happy"]},
+  {id:4,title:"Up",year:2009,genre:["Animation","Adventure"],rating:8.3,synopsis:"An elderly widower ties thousands of balloons to his house and flies to South America.",poster:"https://image.tmdb.org/t/p/w500/vpbaStTMt8qqIaPjORRaPVnQ0dC.jpg",netflix:"https://www.netflix.com/search?q=Up+Pixar",moods:["happy","adventurous"]},
+  {id:5,title:"Paddington 2",year:2017,genre:["Family","Comedy"],rating:7.8,synopsis:"Paddington tries to find a gift for his aunt and gets caught up in a robbery.",poster:"https://image.tmdb.org/t/p/w500/h86r4N2z97jV7t7J1qWl4H74n8M.jpg",netflix:"https://www.netflix.com/search?q=Paddington+2",moods:["happy","relaxed"]},
+  {id:6,title:"The Secret Life of Walter Mitty",year:2013,genre:["Adventure","Comedy"],rating:7.3,synopsis:"A daydreamer escapes his anonymous life by disappearing into a world of fantasies.",poster:"https://image.tmdb.org/t/p/w500/cBbMRGM4TnkCBqkNE0bOhkJuNzI.jpg",netflix:"https://www.netflix.com/search?q=Walter+Mitty",moods:["happy","adventurous"]},
+  {id:7,title:"Coco",year:2017,genre:["Animation","Family"],rating:8.4,synopsis:"A boy journeys to the Land of the Dead to find his musician great-great-grandfather.",poster:"https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",netflix:"https://www.netflix.com/search?q=Coco+Pixar",moods:["happy","sad"]},
+  // SAD
+  {id:8,title:"The Pursuit of Happyness",year:2006,genre:["Drama","Biography"],rating:8.0,synopsis:"A struggling salesman takes custody of his son as he tries to make a better life.",poster:"https://image.tmdb.org/t/p/w500/iKSfMNShTEeMgRKRDYxMrLAfAbB.jpg",netflix:"https://www.netflix.com/search?q=Pursuit+of+Happyness",moods:["sad","happy"]},
+  {id:9,title:"Schindler's List",year:1993,genre:["Drama","History"],rating:9.0,synopsis:"Oskar Schindler saves the lives of more than a thousand Jewish refugees during the Holocaust.",poster:"https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",netflix:"https://www.netflix.com/search?q=Schindlers+List",moods:["sad"]},
+  {id:10,title:"Titanic",year:1997,genre:["Romance","Drama"],rating:7.9,synopsis:"A seventeen-year-old aristocrat falls in love aboard the ill-fated R.M.S. Titanic.",poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",netflix:"https://www.netflix.com/search?q=Titanic",moods:["sad","romantic"]},
+  {id:11,title:"The Green Mile",year:1999,genre:["Drama","Fantasy"],rating:8.6,synopsis:"A death row corrections officer discovers that one of his prisoners has a supernatural gift.",poster:"https://image.tmdb.org/t/p/w500/velWPhVMQeQKcxggNEU8YmIo52R.jpg",netflix:"https://www.netflix.com/search?q=The+Green+Mile",moods:["sad"]},
+  {id:12,title:"A Star Is Born",year:2018,genre:["Drama","Music"],rating:7.6,synopsis:"A musician helps a young singer find fame as age and alcoholism take their toll.",poster:"https://image.tmdb.org/t/p/w500/wrFpXMNBRj2PBiN4Z5FSufE9OSo.jpg",netflix:"https://www.netflix.com/search?q=A+Star+Is+Born",moods:["sad","romantic"]},
+  {id:13,title:"The Fault in Our Stars",year:2014,genre:["Drama","Romance"],rating:7.7,synopsis:"Two teenagers with cancer fall in love at a support group.",poster:"https://image.tmdb.org/t/p/w500/ry8u7yFbLmL4kPMG0YEkGSytSEZ.jpg",netflix:"https://www.netflix.com/search?q=Fault+in+Our+Stars",moods:["sad","romantic"]},
+  // EXCITED
+  {id:14,title:"Mad Max: Fury Road",year:2015,genre:["Action","Sci-Fi"],rating:8.1,synopsis:"In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler.",poster:"https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg",netflix:"https://www.netflix.com/search?q=Mad+Max+Fury+Road",moods:["excited","angry"]},
+  {id:15,title:"Top Gun: Maverick",year:2022,genre:["Action","Drama"],rating:8.3,synopsis:"Pete Mitchell confronts his past while training a new generation of Top Gun graduates.",poster:"https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DG16xue.jpg",netflix:"https://www.netflix.com/search?q=Top+Gun+Maverick",moods:["excited"]},
+  {id:16,title:"Avengers: Endgame",year:2019,genre:["Action","Sci-Fi"],rating:8.4,synopsis:"The Avengers assemble once more to reverse Thanos' actions and restore balance.",poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",netflix:"https://www.netflix.com/search?q=Avengers+Endgame",moods:["excited","happy"]},
+  {id:17,title:"The Matrix",year:1999,genre:["Action","Sci-Fi"],rating:8.7,synopsis:"A hacker discovers that reality as he knows it is a simulation.",poster:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",netflix:"https://www.netflix.com/search?q=The+Matrix",moods:["excited","scared"]},
+  {id:18,title:"Spider-Man: No Way Home",year:2021,genre:["Action","Adventure"],rating:8.2,synopsis:"Spider-Man seeks help from Doctor Strange to restore his secret identity.",poster:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",netflix:"https://www.netflix.com/search?q=Spider+Man+No+Way+Home",moods:["excited","happy"]},
+  {id:19,title:"Gladiator",year:2000,genre:["Action","Drama"],rating:8.5,synopsis:"A former Roman General sets out to exact vengeance against the corrupt emperor.",poster:"https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",netflix:"https://www.netflix.com/search?q=Gladiator",moods:["excited","angry"]},
+  // ROMANTIC
+  {id:20,title:"The Notebook",year:2004,genre:["Romance","Drama"],rating:7.8,synopsis:"A poor yet passionate young man falls in love with a rich young woman.",poster:"https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",netflix:"https://www.netflix.com/search?q=The+Notebook",moods:["romantic","sad"]},
+  {id:21,title:"La La Land",year:2016,genre:["Romance","Musical"],rating:8.0,synopsis:"A jazz musician and an aspiring actress fall in love in Los Angeles.",poster:"https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",netflix:"https://www.netflix.com/search?q=La+La+Land",moods:["romantic","sad"]},
+  {id:22,title:"Pride and Prejudice",year:2005,genre:["Romance","Drama"],rating:7.8,synopsis:"Elizabeth Bennet and Mr. Darcy overcome their differences in 19th-century England.",poster:"https://image.tmdb.org/t/p/w500/cFmOkSJDPGOFljqJDWx4DMOQ2cH.jpg",netflix:"https://www.netflix.com/search?q=Pride+and+Prejudice",moods:["romantic"]},
+  {id:23,title:"About Time",year:2013,genre:["Romance","Comedy"],rating:7.8,synopsis:"A young man with the ability to time travel tries to change his past to improve his future.",poster:"https://image.tmdb.org/t/p/w500/bILpUJjvMR4GEhEbByMWynh6dah.jpg",netflix:"https://www.netflix.com/search?q=About+Time",moods:["romantic","happy"]},
+  {id:24,title:"Crazy Rich Asians",year:2018,genre:["Romance","Comedy"],rating:6.9,synopsis:"A woman accompanies her boyfriend to Singapore for a wedding and discovers he is extremely wealthy.",poster:"https://image.tmdb.org/t/p/w500/1XxL4LJ5WHdrcYcihEZUCgNCpAW.jpg",netflix:"https://www.netflix.com/search?q=Crazy+Rich+Asians",moods:["romantic","happy"]},
+  {id:25,title:"Eternal Sunshine of the Spotless Mind",year:2004,genre:["Romance","Sci-Fi"],rating:8.3,synopsis:"A couple undergo a procedure to erase each other from their memories.",poster:"https://image.tmdb.org/t/p/w500/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",netflix:"https://www.netflix.com/search?q=Eternal+Sunshine",moods:["romantic","sad"]},
+  // SCARED
+  {id:26,title:"Get Out",year:2017,genre:["Horror","Thriller"],rating:7.7,synopsis:"A young African-American visits his white girlfriend's parents for the weekend.",poster:"https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",netflix:"https://www.netflix.com/search?q=Get+Out",moods:["scared"]},
+  {id:27,title:"The Conjuring",year:2013,genre:["Horror","Thriller"],rating:7.5,synopsis:"Paranormal investigators help a family terrorized by a dark presence.",poster:"https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg",netflix:"https://www.netflix.com/search?q=The+Conjuring",moods:["scared"]},
+  {id:28,title:"A Quiet Place",year:2018,genre:["Horror","Sci-Fi"],rating:7.5,synopsis:"A family must live in silence to avoid creatures that hunt by sound.",poster:"https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",netflix:"https://www.netflix.com/search?q=A+Quiet+Place",moods:["scared","excited"]},
+  {id:29,title:"The Shining",year:1980,genre:["Horror","Drama"],rating:8.4,synopsis:"A family heads to an isolated hotel where a sinister presence drives the father into madness.",poster:"https://image.tmdb.org/t/p/w500/nRj5511mZdTl4saWEPoj9QroTIu.jpg",netflix:"https://www.netflix.com/search?q=The+Shining",moods:["scared"]},
+  {id:30,title:"Hereditary",year:2018,genre:["Horror","Drama"],rating:7.3,synopsis:"A family is haunted by a mysterious presence after the death of their grandmother.",poster:"https://image.tmdb.org/t/p/w500/p9fmuz2Oj3HtEJOhVNHhaU0oCKS.jpg",netflix:"https://www.netflix.com/search?q=Hereditary",moods:["scared"]},
+  {id:31,title:"It",year:2017,genre:["Horror","Fantasy"],rating:7.3,synopsis:"A group of kids face their biggest fears when they encounter a shape-shifting clown.",poster:"https://image.tmdb.org/t/p/w500/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg",netflix:"https://www.netflix.com/search?q=It+2017",moods:["scared","excited"]},
+  // ANGRY
+  {id:32,title:"The Dark Knight",year:2008,genre:["Action","Crime"],rating:9.0,synopsis:"Batman faces the Joker, a criminal mastermind who plunges Gotham into anarchy.",poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911kpUpceahXl68.jpg",netflix:"https://www.netflix.com/search?q=The+Dark+Knight",moods:["angry","excited"]},
+  {id:33,title:"Kill Bill: Vol. 1",year:2003,genre:["Action","Crime"],rating:8.2,synopsis:"The Bride awakens from a coma and sets out on a quest for revenge.",poster:"https://image.tmdb.org/t/p/w500/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",netflix:"https://www.netflix.com/search?q=Kill+Bill",moods:["angry","excited"]},
+  {id:34,title:"Django Unchained",year:2012,genre:["Western","Drama"],rating:8.4,synopsis:"A freed slave sets out to rescue his wife from a brutal plantation owner.",poster:"https://image.tmdb.org/t/p/w500/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",netflix:"https://www.netflix.com/search?q=Django+Unchained",moods:["angry","excited"]},
+  {id:35,title:"V for Vendetta",year:2005,genre:["Action","Thriller"],rating:8.2,synopsis:"A masked vigilante fights against a totalitarian government in a dystopian Britain.",poster:"https://image.tmdb.org/t/p/w500/2cv37VNbDzMfcjSbl0LZ5moFnBx.jpg",netflix:"https://www.netflix.com/search?q=V+for+Vendetta",moods:["angry"]},
+  {id:36,title:"Fight Club",year:1999,genre:["Drama","Thriller"],rating:8.8,synopsis:"An insomniac office worker forms an underground fight club.",poster:"https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",netflix:"https://www.netflix.com/search?q=Fight+Club",moods:["angry","excited"]},
+  {id:37,title:"Parasite",year:2019,genre:["Thriller","Drama"],rating:8.5,synopsis:"Greed and class discrimination threaten a symbiotic relationship between two families.",poster:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",netflix:"https://www.netflix.com/search?q=Parasite",moods:["angry","scared"]},
+  // RELAXED
+  {id:38,title:"The Grand Budapest Hotel",year:2014,genre:["Comedy","Adventure"],rating:8.1,synopsis:"A concierge teams up with a lobby boy to prove his innocence after being framed.",poster:"https://image.tmdb.org/t/p/w500/neMZH82Stu91d3iqvLdNQfqPPyl.jpg",netflix:"https://www.netflix.com/search?q=Grand+Budapest+Hotel",moods:["relaxed","happy"]},
+  {id:39,title:"Amélie",year:2001,genre:["Comedy","Romance"],rating:8.3,synopsis:"A shy waitress decides to change the lives of those around her for the better.",poster:"https://image.tmdb.org/t/p/w500/slVnvaH4Gfmkawt4DOGifMEjkH0.jpg",netflix:"https://www.netflix.com/search?q=Amelie",moods:["relaxed","happy","romantic"]},
+  {id:40,title:"My Neighbor Totoro",year:1988,genre:["Animation","Family"],rating:8.1,synopsis:"Two young girls discover friendly forest spirits when they move to the countryside.",poster:"https://image.tmdb.org/t/p/w500/rtGDOeG9YaQlHtlzABxqAEExnQp.jpg",netflix:"https://www.netflix.com/search?q=My+Neighbor+Totoro",moods:["relaxed","happy"]},
+  {id:41,title:"Chef",year:2014,genre:["Comedy","Drama"],rating:7.3,synopsis:"A head chef quits his restaurant job and starts a food truck business.",poster:"https://image.tmdb.org/t/p/w500/fV0tRBqyQzGVzyBKP8kH8E5SOlV.jpg",netflix:"https://www.netflix.com/search?q=Chef+2014",moods:["relaxed","happy"]},
+  {id:42,title:"Midnight in Paris",year:2011,genre:["Comedy","Fantasy"],rating:7.7,synopsis:"A nostalgic screenwriter finds himself mysteriously going back to the 1920s every night.",poster:"https://image.tmdb.org/t/p/w500/4wBCGkCA5sSVpgNIaFdBqEGHOQO.jpg",netflix:"https://www.netflix.com/search?q=Midnight+in+Paris",moods:["relaxed","romantic"]},
+  {id:43,title:"Spirited Away",year:2001,genre:["Animation","Fantasy"],rating:8.6,synopsis:"A young girl enters a world of spirits and must find a way to free herself and her parents.",poster:"https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",netflix:"https://www.netflix.com/search?q=Spirited+Away",moods:["relaxed","adventurous"]},
+  // ADVENTUROUS
+  {id:44,title:"Interstellar",year:2014,genre:["Sci-Fi","Adventure"],rating:8.7,synopsis:"A team of explorers travel through a wormhole in space to ensure humanity's survival.",poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",netflix:"https://www.netflix.com/search?q=Interstellar",moods:["adventurous","excited"]},
+  {id:45,title:"Inception",year:2010,genre:["Action","Sci-Fi"],rating:8.8,synopsis:"A thief who steals corporate secrets through dream-sharing technology is given a final job.",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",netflix:"https://www.netflix.com/search?q=Inception",moods:["adventurous","excited"]},
+  {id:46,title:"Jurassic Park",year:1993,genre:["Adventure","Sci-Fi"],rating:8.2,synopsis:"A theme park with cloned dinosaurs turns deadly when the creatures escape.",poster:"https://image.tmdb.org/t/p/w500/oU7Oez2kCnQlVbXYNPTsrBGfKSl.jpg",netflix:"https://www.netflix.com/search?q=Jurassic+Park",moods:["adventurous","excited","scared"]},
+  {id:47,title:"Avatar",year:2009,genre:["Sci-Fi","Adventure"],rating:7.9,synopsis:"A marine on an alien planet becomes torn between following orders and protecting the world.",poster:"https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",netflix:"https://www.netflix.com/search?q=Avatar",moods:["adventurous"]},
+  {id:48,title:"Dune",year:2021,genre:["Sci-Fi","Adventure"],rating:8.0,synopsis:"A noble family becomes embroiled in a war for control of a desert planet.",poster:"https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",netflix:"https://www.netflix.com/search?q=Dune",moods:["adventurous","excited"]},
+  {id:49,title:"Life of Pi",year:2012,genre:["Adventure","Drama"],rating:7.9,synopsis:"A young man survives a disaster at sea and is stranded on a lifeboat with a Bengal tiger.",poster:"https://image.tmdb.org/t/p/w500/3hZ71vAe4Rw26tmLpEQjES5jYe8.jpg",netflix:"https://www.netflix.com/search?q=Life+of+Pi",moods:["adventurous","relaxed"]},
+  {id:50,title:"The Lord of the Rings: The Fellowship of the Ring",year:2001,genre:["Fantasy","Adventure"],rating:8.8,synopsis:"A hobbit and his companions set out on a journey to destroy a powerful ring.",poster:"https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",netflix:"https://www.netflix.com/search?q=Lord+of+the+Rings+Fellowship",moods:["adventurous","excited"]}
+];
+
+const MOODS = [
+  {id:"happy",emoji:"😊",label:"Happy",color:"#FFD93D",desc:"I want to smile and feel good",bg:"linear-gradient(135deg,#FFD93D22,#FF6B6B11)"},
+  {id:"sad",emoji:"😢",label:"Sad",color:"#74b9ff",desc:"I need a good emotional release",bg:"linear-gradient(135deg,#74b9ff22,#a29bfe11)"},
+  {id:"excited",emoji:"🤩",label:"Excited",color:"#fd79a8",desc:"I want action and thrills",bg:"linear-gradient(135deg,#fd79a822,#e1705611)"},
+  {id:"romantic",emoji:"💕",label:"Romantic",color:"#ff6b81",desc:"I'm in the mood for love",bg:"linear-gradient(135deg,#ff6b8122,#c4456911)"},
+  {id:"scared",emoji:"😱",label:"Scared",color:"#a29bfe",desc:"I want to be on the edge of my seat",bg:"linear-gradient(135deg,#a29bfe22,#6c5ce711)"},
+  {id:"angry",emoji:"😤",label:"Angry",color:"#ff7675",desc:"I need intense, powerful stories",bg:"linear-gradient(135deg,#ff767522,#d6345211)"},
+  {id:"relaxed",emoji:"😌",label:"Relaxed",color:"#55efc4",desc:"I want something calm and beautiful",bg:"linear-gradient(135deg,#55efc422,#00b89411)"},
+  {id:"adventurous",emoji:"🗺️",label:"Adventurous",color:"#ffeaa7",desc:"Take me on a journey",bg:"linear-gradient(135deg,#ffeaa722,#fdcb6e11)"}
+];
+
+const QUESTIONS = {
+  happy:[
+    {q:"What kind of happy are you looking for?",options:[{label:"Feel-good & Heartwarming",filter:m=>m.rating>=8},{label:"Funny & Light",filter:m=>m.genre.includes("Comedy")},{label:"Surprise me!",filter:()=>true}]},
+  ],
+  sad:[
+    {q:"What kind of emotional experience do you want?",options:[{label:"A beautiful cry",filter:m=>m.rating>=8},{label:"Bittersweet love story",filter:m=>m.moods.includes("romantic")},{label:"Deep & thought-provoking",filter:m=>m.genre.includes("Drama")}]},
+  ],
+  excited:[
+    {q:"What gets your adrenaline pumping?",options:[{label:"Epic action sequences",filter:m=>m.genre.includes("Action")},{label:"Mind-bending sci-fi",filter:m=>m.genre.includes("Sci-Fi")},{label:"All-out chaos!",filter:()=>true}]},
+  ],
+  romantic:[
+    {q:"What kind of romance speaks to you?",options:[{label:"Classic love story",filter:m=>m.year<2010},{label:"Modern romance",filter:m=>m.year>=2010},{label:"Any love story",filter:()=>true}]},
+  ],
+  scared:[
+    {q:"How scary do you want it?",options:[{label:"Psychological horror",filter:m=>m.genre.includes("Thriller")},{label:"Jump scares & supernatural",filter:m=>m.genre.includes("Horror")},{label:"Maximum terror",filter:()=>true}]},
+  ],
+  angry:[
+    {q:"What fuels your fire?",options:[{label:"Revenge tales",filter:m=>m.genre.includes("Action")},{label:"Dark & intense dramas",filter:m=>m.genre.includes("Drama")},{label:"Burn it all down",filter:()=>true}]},
+  ],
+  relaxed:[
+    {q:"How do you want to unwind?",options:[{label:"Beautiful animation",filter:m=>m.genre.includes("Animation")},{label:"Cozy & charming",filter:m=>m.genre.includes("Comedy")},{label:"Just vibes",filter:()=>true}]},
+  ],
+  adventurous:[
+    {q:"Where do you want to go?",options:[{label:"Outer space",filter:m=>m.genre.includes("Sci-Fi")},{label:"Fantasy worlds",filter:m=>m.genre.includes("Fantasy")||m.genre.includes("Adventure")},{label:"Anywhere!",filter:()=>true}]},
+  ]
+};
